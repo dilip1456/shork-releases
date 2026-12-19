@@ -3,24 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shork – Sign in on TV</title>
+  <title>Shork TV Sign-in</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 1rem; }
-    .card { max-width: 420px; text-align: center; background: #1c1c1c; padding: 2rem; border-radius: 12px; }
-    h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
-    p { opacity: 0.8; line-height: 1.5; }
-    .hash { margin-top: 1rem; font-size: 0.75rem; word-break: break-all; opacity: 0.5; }
+    body { font-family: -apple-system, system-ui, sans-serif; background: #0f0f0f; color: #f5f5f5; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+    .card { background: #1a1a1a; border-radius: 16px; padding: 2rem; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    h1 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+    p { color: #ccc; line-height: 1.5; margin: 0.5rem 0; }
+    .steps { text-align: left; margin: 1.5rem 0; padding-left: 1.2rem; }
+    .steps li { margin: 0.6rem 0; }
+    .hash { margin-top: 1.5rem; font-size: 0.7rem; color: #666; word-break: break-all; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Sign in to Shork on your TV</h1>
-    <p>This page was opened from the QR code on your TV.</p>
-    <p>Complete the sign-in in the Shork app on this phone, then return to the TV.</p>
-    <p class="hash" id="frag"></p>
+    <h1>Shork TV Sign-in</h1>
+    <p>You scanned the QR code from your TV.</p>
+    <ol class="steps">
+      <li>Open the Shork app on this phone.</li>
+      <li>Sign in with Google or your email.</li>
+      <li>The TV will receive the login automatically.</li>
+    </ol>
+    <p>If nothing happens on the TV, make sure both devices are on the same network and the app is open.</p>
+    <div class="hash" id="info"></div>
   </div>
   <script>
-    document.getElementById('frag').textContent = location.hash || '(no pairing data)';
+    const frag = location.hash.slice(1);
+    document.getElementById('info').textContent = frag ? 'Pairing data received' : 'No pairing data';
   </script>
 </body>
 </html>
