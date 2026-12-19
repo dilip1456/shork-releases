@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shork – Sign in on TV</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 1rem; }
+    .card { max-width: 420px; text-align: center; background: #1c1c1c; padding: 2rem; border-radius: 12px; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    p { opacity: 0.8; line-height: 1.5; }
+    .hash { margin-top: 1rem; font-size: 0.75rem; word-break: break-all; opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign in to Shork on your TV</h1>
+    <p>This page was opened from the QR code on your TV.</p>
+    <p>Complete the sign-in in the Shork app on this phone, then return to the TV.</p>
+    <p class="hash" id="frag"></p>
+  </div>
+  <script>
+    document.getElementById('frag').textContent = location.hash || '(no pairing data)';
+  </script>
+</body>
+</html>
